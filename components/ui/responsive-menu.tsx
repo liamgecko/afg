@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ export function ResponsiveMenu({
   const [open, setOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const dialogId = useId();
+  const scrollYRef = useRef(0);
 
   useEffect(() => {
     if (!open) return;
@@ -31,13 +32,46 @@ export function ResponsiveMenu({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // lock body scroll
+  // lock page scroll (works on iOS too)
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    scrollYRef.current = window.scrollY;
+
+    const html = document.documentElement;
+    const body = document.body;
+
+    // Prevent layout shift when scrollbars disappear (mostly desktop).
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPosition = body.style.position;
+    const prevBodyTop = body.style.top;
+    const prevBodyLeft = body.style.left;
+    const prevBodyRight = body.style.right;
+    const prevBodyWidth = body.style.width;
+    const prevBodyPaddingRight = body.style.paddingRight;
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollYRef.current}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`;
+
     return () => {
-      document.body.style.overflow = prev;
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.position = prevBodyPosition;
+      body.style.top = prevBodyTop;
+      body.style.left = prevBodyLeft;
+      body.style.right = prevBodyRight;
+      body.style.width = prevBodyWidth;
+      body.style.paddingRight = prevBodyPaddingRight;
+
+      window.scrollTo(0, scrollYRef.current);
     };
   }, [open]);
 
