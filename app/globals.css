@@ -3,12 +3,28 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Brand */
+  --brand-dark: #0f1519;
+  --brand-light: #f5f5f2;
+  --brand-light-grey: #e9e8e3;
+  --brand-dark-grey: #4c545a;
+  --brand-dark-grey-alt: #7C8890;
+  --brand-dark-accent: #0B1013;
+  --brand-lime: #b8e100;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-light: var(--brand-light);
+  --color-brand-light-grey: var(--brand-light-grey);
+  --color-brand-dark-grey: var(--brand-dark-grey);
+  --color-brand-dark-grey-alt: var(--brand-dark-grey-alt);
+  --color-brand-dark-accent: var(--brand-dark-accent);
+  --color-brand-lime: var(--brand-lime);
+  --font-sans: var(--font-sofia-pro);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,5 +38,136 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  h1 {
+    @apply text-balance text-[54px] font-black leading-[1.05] tracking-[-0.18rem] text-brand-dark dark:text-brand-light;
+  }
+
+  h2 {
+    @apply text-balance text-[36px] font-black tracking-[-0.105rem] leading-[1] text-brand-dark dark:text-brand-light;
+  }
+
+  h3 {
+    @apply text-balance text-[24px] font-semibold leading-[1.6875rem] tracking-[-0.06rem] text-brand-dark dark:text-brand-light;
+  }
+
+  p {
+    @apply text-pretty text-[1.125rem] font-normal leading-[1.375rem] tracking-[-0.0225rem] text-brand-dark-grey dark:text-brand-dark-grey-alt;
+  }
+
+  @media (min-width: 1200px) {
+    h1 {
+      @apply text-[72px];
+    }
+
+    h2 {
+      @apply text-[42px];
+    }
+  }
+
+  /* Text links: animated brand-lime underline on hover (opt-out with .no-underline) */
+  a:not(.no-underline) {
+    position: relative;
+    text-decoration: none;
+  }
+  a:not(.no-underline)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3px;
+    height: 2px;
+    background: var(--brand-lime);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 200ms cubic-bezier(.22,1,.36,1);
+  }
+  a:not(.no-underline):hover::after,
+  a:not(.no-underline):focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a:not(.no-underline)::after {
+      transition: none;
+    }
+  }
+}
+
+.embla {
+  max-width: 48rem;
+  margin: auto;
+  --slide-height: 19rem;
+  --slide-spacing: 1rem;
+  --slide-size: 25%;
+}
+.embla__viewport {
+  overflow: hidden;
+}
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--slide-spacing) * -1);
+}
+.embla__slide {
+  transform: translate3d(0, 0, 0);
+  flex: 0 0 var(--slide-size);
+  min-width: 0;
+  padding-left: var(--slide-spacing);
+}
+.embla__slide__number {
+  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
+  border-radius: 1.8rem;
+  font-size: 4rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--slide-height);
+  user-select: none;
+}
+.embla__controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+}
+.embla__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+}
+.embla__button {
+  -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  touch-action: manipulation;
+  display: inline-flex;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
+  width: 3.6rem;
+  height: 3.6rem;
+  z-index: 1;
+  border-radius: 50%;
+  color: var(--text-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.embla__button:disabled {
+  color: var(--detail-high-contrast);
+}
+.embla__button__svg {
+  width: 35%;
+  height: 35%;
 }
