@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Roadmap (blocks to build)
+
+We’ll keep this list updated as we build.
+
+- [ ] Hero variants
+- [ ] Card grid block
+- [ ] Text left / image right block
+- [ ] Text right / image left block
+- [ ] Text block
+- [ ] Image block
+- [ ] FAQ block
+- [ ] Pricing block
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

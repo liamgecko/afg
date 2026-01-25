@@ -185,7 +185,7 @@ function CarouselPrevious({
       variant={variant}
       size={size}
       className={cn(
-        "absolute size-10 rounded-full border-[#E9E8E3] cursor-pointer hover:bg-brand-light dark:border-brand-light dark:hover:bg-[#06080A]",
+        "absolute size-10 rounded-full border-brand-light-grey dark:border-brand-dark-grey-alt bg-brand-light dark:bg-brand-dark text-brand-dark dark:text-brand-light cursor-pointer",
         orientation === "horizontal"
           ? "top-1/2 -left-4 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -215,7 +215,7 @@ function CarouselNext({
       variant={variant}
       size={size}
       className={cn(
-        "absolute size-10 rounded-full border-[#E9E8E3] cursor-pointer hover:bg-brand-light dark:border-brand-light dark:hover:bg-[#2b2b2b]",
+        "absolute size-10 rounded-full border-brand-light-grey dark:border-brand-dark-grey-alt bg-brand-light dark:bg-brand-dark text-brand-dark dark:text-brand-light cursor-pointer",
         orientation === "horizontal"
           ? "top-1/2 -right-4 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

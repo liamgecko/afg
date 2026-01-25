@@ -66,7 +66,9 @@ export function BentoGrid() {
               </p>
 
               <div className="mt-12">
-                <ButtonLink href="#contact" size="sm">Book a golf lesson</ButtonLink>
+                <ButtonLink href="/lessons" size="sm">
+                  Book a golf lesson
+                </ButtonLink>
               </div>
             </div>
 
@@ -89,7 +91,7 @@ export function BentoGrid() {
             <div className="flex">
               <div className="flex w-full flex-col rounded-2xl bg-white dark:bg-brand-dark-accent p-8">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.125em] text-brand-dark-grey dark:text-brand-light-grey">
+                <div className="text-xs font-semibold uppercase tracking-[0.125em] text-brand-dark-grey dark:text-brand-dark-grey-alt">
                   About Ali
                 </div>
                 <h3 className="mt-2">
@@ -103,7 +105,7 @@ export function BentoGrid() {
               </div>
 
               <div className="mt-12">
-                <ButtonLink href="#about" variant="secondary" size="sm">
+                <ButtonLink href="/about-me" variant="secondary" size="sm">
                   More about me
                 </ButtonLink>
               </div>
@@ -129,7 +131,7 @@ export function BentoGrid() {
           </p>
 
           <div className="mt-12">
-            <ButtonLink href="#tips" variant="secondary" size="sm">
+            <ButtonLink href="/golf-tips" variant="secondary" size="sm">
               Browse golf tips
             </ButtonLink>
           </div>

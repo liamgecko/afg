@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
@@ -10,6 +11,11 @@ import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button-link";
 
 export type MenuItem = { href: string; label: string };
+
+function isActivePath(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function ResponsiveMenu({
   items,
@@ -22,6 +28,7 @@ export function ResponsiveMenu({
   const prefersReducedMotion = useReducedMotion();
   const dialogId = useId();
   const scrollYRef = useRef(0);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -159,7 +166,14 @@ export function ResponsiveMenu({
                         <Link
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          className="no-underline block text-5xl font-medium tracking-tight text-brand-dark dark:text-brand-light"
+                          className={[
+                            "no-underline relative inline-block pb-2 text-5xl font-medium tracking-tight",
+                            "text-brand-dark dark:text-brand-light",
+                            "after:absolute after:bottom-0 after:left-0 after:h-1 after:w-full after:origin-left after:bg-brand-lime after:transition-transform after:duration-200",
+                            isActivePath(pathname, item.href)
+                              ? "after:scale-x-100 text-brand-dark dark:text-white"
+                              : "after:scale-x-0 hover:after:scale-x-100",
+                          ].join(" ")}
                         >
                           {item.label}
                         </Link>
@@ -171,7 +185,7 @@ export function ResponsiveMenu({
 
               <div className="pt-6">
                 <ButtonLink
-                  href="#contact"
+                  href="/lessons"
                   className="w-full justify-center"
                   onClick={() => setOpen(false)}
                 >

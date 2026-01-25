@@ -46,7 +46,7 @@ export function TikTokCarousel({
     <section className="mx-auto w-full max-w-[1440px] px-6 pb-16 pt-10 lg:px-10 lg:pb-24">
         <motion.div className="mx-auto max-w-3xl text-center" {...upIn}>
             <h2>Learn between lessons</h2>
-            <p className="text-brand-dark-grey dark:text-brand-light-grey mt-2">
+            <p className="mt-2">
                 Drills, top tips, and on-course ideas. Keep improving even when you are not at the range.
             </p>
         </motion.div>
