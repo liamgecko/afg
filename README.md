@@ -25,12 +25,6 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 We’ll keep this list updated as we build.
 
 - [ ] Hero variants
-- [ ] Card grid block
-- [ ] Text left / image right block
-- [ ] Text right / image left block
-- [ ] Text block
-- [ ] Image block
-- [ ] FAQ block
 - [ ] Pricing block
 
 ## Learn More

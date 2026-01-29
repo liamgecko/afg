@@ -11,6 +11,7 @@ import {
   CarouselNext,
 } from "@/components/ui/carousel"
 import { ButtonLink } from "../ui/button-link"
+import { SectionContainer } from "@/components/ui/section-container"
 
 export type CarouselImage = {
   src: string
@@ -43,9 +44,12 @@ export function TikTokCarousel({
       }
 
   return (
-    <section className="mx-auto w-full max-w-[1440px] px-6 pb-16 pt-10 lg:px-10 lg:pb-24">
+    <SectionContainer>
         <motion.div className="mx-auto max-w-3xl text-center" {...upIn}>
-            <h2>Learn between lessons</h2>
+            <div className="text-xs font-semibold uppercase tracking-[0.125em] text-brand-dark-grey dark:text-brand-dark-grey-alt">
+              Top tips
+            </div>
+            <h2 className="mt-2">Learn between lessons</h2>
             <p className="mt-2">
                 Drills, top tips, and on-course ideas. Keep improving even when you are not at the range.
             </p>
@@ -94,6 +98,6 @@ export function TikTokCarousel({
              View all on TikTok
            </ButtonLink>
          </div>
-    </section>
+    </SectionContainer>
   )
 }

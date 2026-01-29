@@ -16,7 +16,7 @@ export function HeroHeader() {
 
   return (
     <header className="mx-auto max-w-[1440px] text-brand-dark dark:text-brand-light lg:h-[860px]">
-       <div className="grid grid-cols-1 gap-8 px-6 py-6 lg:grid-cols-2 lg:px-10 lg:py-8 lg:h-full">
+       <div className="grid grid-cols-1 gap-8 px-6 py-6 lg:grid-cols-2 lg:px-10 lg:py-8 pb-16 lg:pb-24 lg:h-full">
         {/* Left / content */}
         <div className="order-1 flex flex-col justify-between gap-10 lg:gap-16">
           <div className="flex items-center justify-between">

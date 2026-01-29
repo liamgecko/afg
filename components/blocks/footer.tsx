@@ -4,7 +4,7 @@ import Link from "next/link";
 export function Footer() {
   return (
     <footer className="bg-brand-light text-brand-dark dark:bg-brand-dark dark:text-brand-light">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-14">
+      <div className="mx-auto w-full max-w-[1280px] px-6 py-14">
         <div className="flex justify-center">
           <Image
             src="/alifulton-logo-dark.svg"

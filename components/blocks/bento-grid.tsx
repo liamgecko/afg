@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 import { ButtonLink } from "@/components/ui/button-link";
+import { SectionContainer } from "@/components/ui/section-container";
 
 export function BentoGrid() {
   const prefersReducedMotion = useReducedMotion();
@@ -36,9 +37,12 @@ export function BentoGrid() {
       };
 
   return (
-    <section className="mx-auto w-full max-w-[1440px] px-6 pb-16 pt-10 lg:px-10 lg:pb-24">
+    <SectionContainer>
       <motion.div className="mx-auto max-w-3xl text-center" {...upIn}>
-        <h2>How I can help your golf game</h2>
+        <div className="text-xs font-semibold uppercase tracking-[0.125em] text-brand-dark-grey dark:text-brand-dark-grey-alt">
+          Coaching
+        </div>
+        <h2 className="mt-2">How I can help your golf game</h2>
         <p className="mt-2">
           Explore coaching, fitting, and daily tips designed to move your game
           forward.
@@ -137,7 +141,7 @@ export function BentoGrid() {
           </div>
         </motion.article>
       </div>
-    </section>
+    </SectionContainer>
   );
 }
 
