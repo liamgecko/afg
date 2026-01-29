@@ -73,7 +73,7 @@ export function ImageHeroCard({
               </div>
 
               <div className="mt-8">
-                <ButtonLink href={ctaHref} size="lg" className="gap-3">
+                <ButtonLink href={ctaHref} size="sm" className="gap-3">
                   <span>{ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>

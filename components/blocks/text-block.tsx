@@ -47,7 +47,9 @@ export function TextBlock({
         </div>
 
         <div className="mt-10">
-          <ButtonLink href={ctaHref}>{ctaLabel}</ButtonLink>
+          <ButtonLink href={ctaHref} size="sm">
+            {ctaLabel}
+          </ButtonLink>
         </div>
       </motion.div>
     </section>

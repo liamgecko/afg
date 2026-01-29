@@ -131,7 +131,9 @@ export function CardGridWithImages({
       </motion.div>
 
       <div className="mt-12 text-center">
-        <ButtonLink href={ctaHref}>{ctaLabel}</ButtonLink>
+        <ButtonLink href={ctaHref} size="sm">
+          {ctaLabel}
+        </ButtonLink>
       </div>
     </SectionContainer>
   );
