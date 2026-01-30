@@ -52,19 +52,16 @@ export default function FloatingInput({
   const commonHandlers = {
     onFocus: (e: any) => {
       setIsFocused(true);
-      // @ts-expect-error passthrough
       props.onFocus?.(e);
     },
     onBlur: (e: any) => {
       setIsFocused(false);
       const el = inputRef.current;
       if (el) setHasValue(el.value.length > 0);
-      // @ts-expect-error passthrough
       props.onBlur?.(e);
     },
     onChange: (e: any) => {
       setHasValue(e.target.value.length > 0);
-      // @ts-expect-error passthrough
       props.onChange?.(e);
     },
   };
