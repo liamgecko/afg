@@ -7,6 +7,15 @@ import { CallToActionConditional } from "@/components/blocks/call-to-action-cond
 export const metadata: Metadata = {
   title: "Ali Fulton Golf",
   description: "Ali Fulton Golf is a golf coaching service that provides one-to-one coaching from £X, built around your swing, your goals, and your pace of improvement.",
+  icons: {
+    icon: [
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({
