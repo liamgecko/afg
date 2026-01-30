@@ -18,8 +18,8 @@ export function TextBlock({
   heading = "Simple coaching. Real progress.",
   paragraphs,
   body = "If you want clear feedback and a plan you can follow, book a lesson and we’ll build your swing around what actually matters for your game.",
-  ctaLabel = "Book a golf lesson",
-  ctaHref = "/lessons",
+  ctaLabel,
+  ctaHref,
 }: TextBlockProps) {
   const prefersReducedMotion = useReducedMotion();
   const ease = [0.16, 1, 0.3, 1] as const;
@@ -46,11 +46,13 @@ export function TextBlock({
           ))}
         </div>
 
-        <div className="mt-10">
-          <ButtonLink href={ctaHref} size="sm">
-            {ctaLabel}
-          </ButtonLink>
-        </div>
+        {ctaLabel && ctaHref ? (
+          <div className="mt-10">
+            <ButtonLink href={ctaHref} size="sm">
+              {ctaLabel}
+            </ButtonLink>
+          </div>
+        ) : null}
       </motion.div>
     </section>
   );

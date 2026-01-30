@@ -1,18 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import type { LucideIcon } from "lucide-react";
 import { Goal, Radar, Route } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { ButtonLink } from "@/components/ui/button-link";
 import { SectionContainer } from "@/components/ui/section-container";
 
+const ICONS = {
+  goal: Goal,
+  radar: Radar,
+  route: Route,
+} as const;
+
+export type CardGridIconKey = keyof typeof ICONS;
+
 type CardGridItem = {
   kicker: string;
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconKey: CardGridIconKey;
   imageSrc?: string;
   imageAlt?: string;
 };
@@ -23,21 +30,21 @@ export const DEFAULT_CARD_GRID_WITH_IMAGES: CardGridItem[] = [
     title: "Build a repeatable swing",
     description:
       "Understand the fundamentals and create a simple swing you can trust under pressure.",
-    icon: Goal,
+    iconKey: "goal",
   },
   {
     kicker: "For improvers",
     title: "Fix patterns, not positions",
     description:
       "Target your common miss with clear feedback and drills that translate to the course.",
-    icon: Radar,
+    iconKey: "radar",
   },
   {
     kicker: "For competitors",
     title: "Score better on the course",
     description:
       "Dial in strategy, wedges, and putting so your practice turns into lower scores.",
-    icon: Route,
+    iconKey: "route",
   },
 ];
 
@@ -45,8 +52,8 @@ export type CardGridWithImagesProps = {
   eyebrow?: string;
   heading?: string;
   description?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
   cards?: CardGridItem[];
 };
 
@@ -92,7 +99,7 @@ export function CardGridWithImages({
         {...upInDelayed}
       >
         {cards.map((card) => {
-          const Icon = card.icon;
+          const Icon = ICONS[card.iconKey];
           return (
             <article
               key={`${card.kicker}-${card.title}`}
@@ -130,11 +137,13 @@ export function CardGridWithImages({
         })}
       </motion.div>
 
-      <div className="mt-12 text-center">
-        <ButtonLink href={ctaHref} size="sm">
-          {ctaLabel}
-        </ButtonLink>
-      </div>
+      {ctaLabel && ctaHref ? (
+        <div className="mt-12 text-center">
+          <ButtonLink href={ctaHref} size="sm">
+            {ctaLabel}
+          </ButtonLink>
+        </div>
+      ) : null}
     </SectionContainer>
   );
 }

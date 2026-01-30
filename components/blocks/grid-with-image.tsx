@@ -45,8 +45,8 @@ export type GridWithImageProps = {
   eyebrow?: string;
   heading?: string;
   description?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
   imageSrc?: string;
   imageAlt?: string;
   cards?: GridWithImageCard[];
@@ -134,11 +134,13 @@ export function GridWithImage({
         </article>
       </motion.div>
 
-      <div className="mt-12 text-center">
-        <ButtonLink href={ctaHref} size="sm">
-          {ctaLabel}
-        </ButtonLink>
-      </div>
+      {ctaLabel && ctaHref ? (
+        <div className="mt-12 text-center">
+          <ButtonLink href={ctaHref} size="sm">
+            {ctaLabel}
+          </ButtonLink>
+        </div>
+      ) : null}
     </SectionContainer>
   );
 }

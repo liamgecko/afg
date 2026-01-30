@@ -24,8 +24,8 @@ export function TextImageBlock({
   eyebrow = "Golf coaching",
   heading = "Simple changes that create lasting improvement",
   body = "We’ll build a swing that holds up on the course, plus a practice plan you can follow confidently between lessons.",
-  ctaLabel = "Book a golf lesson",
-  ctaHref = "/lessons",
+  ctaLabel,
+  ctaHref,
   imageSrc = "/img-content-02.jpg",
   imageAlt = "Golf coaching",
 }: TextImageBlockProps) {
@@ -62,11 +62,13 @@ export function TextImageBlock({
             <h2 className="mt-2">{heading}</h2>
             <p className="mt-4 max-w-prose">{body}</p>
 
-            <div className="mt-10">
-              <ButtonLink href={ctaHref} size="sm">
-                {ctaLabel}
-              </ButtonLink>
-            </div>
+            {ctaLabel && ctaHref ? (
+              <div className="mt-10">
+                <ButtonLink href={ctaHref} size="sm">
+                  {ctaLabel}
+                </ButtonLink>
+              </div>
+            ) : null}
           </div>
         </div>
 

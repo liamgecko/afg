@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { ButtonLink } from "@/components/ui/button-link";
@@ -11,8 +10,8 @@ export type ImageHeroCardProps = {
   eyebrow?: string;
   heading?: string;
   body?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
   imageSrc?: string;
   imageAlt?: string;
 };
@@ -72,12 +71,13 @@ export function ImageHeroCard({
                 <p className="mt-6 max-w-prose">{body}</p>
               </div>
 
-              <div className="mt-8">
-                <ButtonLink href={ctaHref} size="sm" className="gap-3">
-                  <span>{ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </ButtonLink>
-              </div>
+              {ctaLabel && ctaHref ? (
+                <div className="mt-8">
+                  <ButtonLink href={ctaHref} size="sm">
+                    {ctaLabel}
+                  </ButtonLink>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

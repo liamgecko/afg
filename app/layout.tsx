@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { sofiaPro } from "./fonts/sofia-pro";
 import { Footer } from "@/components/blocks/footer";
-import { CallToAction } from "@/components/blocks/call-to-action";
+import { CallToActionConditional } from "@/components/blocks/call-to-action-conditional";
 
 export const metadata: Metadata = {
   title: "Ali Fulton Golf",
@@ -20,7 +20,7 @@ export default function RootLayout({
         className={`${sofiaPro.variable} antialiased font-sans bg-brand-light dark:bg-brand-dark`}
       >
         {children}
-        <CallToAction />
+        <CallToActionConditional />
         <Footer />
       </body>
     </html>

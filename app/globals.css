@@ -125,6 +125,7 @@
   a:not(.no-underline) {
     position: relative;
     text-decoration: none;
+    display: inline-block;
   }
   a:not(.no-underline)::after {
     content: "";

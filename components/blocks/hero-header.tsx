@@ -6,7 +6,25 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { DesktopNav } from "@/components/ui/desktop-nav";
 import { ResponsiveMenu } from "@/components/ui/responsive-menu";
 
-export function HeroHeader() {
+export type HeroHeaderProps = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+  imageSrc?: string;
+  imageAlt?: string;
+};
+
+export function HeroHeader({
+  eyebrow = "Ali Fulton — PGA Golf Professional",
+  heading = "Elevate your golf to the next level.",
+  description = "Modern coaching, custom fitting, and practical tips to help you play better golf with confidence.",
+  ctaLabel = "Start your journey",
+  ctaHref = "/contact",
+  imageSrc = "/img-hero.jpg",
+  imageAlt = "Golf coach walking on the course",
+}: HeroHeaderProps) {
   const menuItems = [
     { href: "/about-me", label: "About me" },
     { href: "/lessons", label: "Lessons" },
@@ -52,18 +70,20 @@ export function HeroHeader() {
           <div className="max-w-xl h-full">
             <div className="flex flex-col justify-center h-full">
                 <div className="text-xs font-semibold uppercase tracking-[0.125em] text-brand-dark-grey dark:text-brand-dark-grey-alt">
-                  Ali Fulton — PGA Golf Professional
+                  {eyebrow}
                 </div>
                 <h1 className="mt-4">
-                Elevate your golf to the next level.
+                {heading}
                 </h1>
                 <p className="mt-4 max-w-prose text-brand-dark-grey dark:text-brand-dark-grey-alt">
-                  Modern coaching, custom fitting, and practical tips to help you play better golf with confidence.
+                  {description}
                 </p>
 
-                <div className="mt-12">
-                  <ButtonLink href="/contact">Start your journey</ButtonLink>
-                </div>
+                {ctaLabel && ctaHref ? (
+                  <div className="mt-12">
+                    <ButtonLink href={ctaHref}>{ctaLabel}</ButtonLink>
+                  </div>
+                ) : null}
             </div>
           </div>
         </div>
@@ -71,8 +91,8 @@ export function HeroHeader() {
         {/* Right / image */}
         <div className="order-2">
           <HeroImageReveal
-            src="/img-hero.jpg"
-            alt="Golf coach walking on the course"
+            src={imageSrc}
+            alt={imageAlt}
           />
         </div>
       </div>

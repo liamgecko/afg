@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HeroHeader } from "@/components/blocks/hero-header";
+import { ContactHero } from "@/components/blocks/contact-hero";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="min-h-dvh bg-brand-light font-sans dark:bg-brand-dark">
-      <HeroHeader />
+      <ContactHero />
     </main>
   );
 }

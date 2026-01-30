@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { HeroHeader } from "@/components/blocks/hero-header";
-import { GridWithImage } from "@/components/blocks/grid-with-image";
 import { CardGridWithImages } from "@/components/blocks/card-grid-with-images";
 import { TextImageBlock } from "@/components/blocks/text-image-block";
-import { ImageHeroCard } from "@/components/blocks/image-hero-card";
 import { TextBlock } from "@/components/blocks/text-block";
-import { FaqBlock } from "@/components/blocks/faq-block";
 
 export const metadata: Metadata = {
   title: "About me",
@@ -14,45 +11,61 @@ export const metadata: Metadata = {
 export default function AboutMePage() {
   return (
     <main className="min-h-dvh bg-brand-light font-sans dark:bg-brand-dark">
-      <HeroHeader />
-      <GridWithImage />
-      <CardGridWithImages />
-      <TextImageBlock
-        variant="textLeft"
-        eyebrow="So, you want to know more?"
-        heading="Coaching built around your goals"
-        body="Whether you’re starting out or sharpening for competitions, we’ll focus on simple changes that hold up on the course."
-        imageSrc="/img-content-01.jpg"
-        imageAlt="Golf coaching session"
+      <HeroHeader
+        eyebrow="About Ali"
+        heading="PGA golf coach in Fife"
+        description="I coach golfers who want clear feedback and a simple plan that actually transfers to the course. If you’re ready to improve, I’d love to help."
+        ctaLabel="Book now"
+        ctaHref="/lessons"
+        imageSrc="/img-hero.jpg"
+        imageAlt="Ali Fulton on the course"
       />
       <TextImageBlock
         variant="textRight"
-        eyebrow="Between lessons"
-        heading="Clear practice. Faster progress."
-        body="You’ll leave with drills and checkpoints so you know exactly what to work on — and how to measure improvement."
+        eyebrow="About Ali"
+        heading="PGA professional with a simple, results-first approach"
+        body="My coaching is built around clarity. We’ll focus on one or two high‑impact changes, then I’ll give you drills you can actually follow and checkpoints so you know what “good” feels like. I keep things simple, practical, and geared towards the shots you want to hit—so your work on the range shows up when you’re playing."
         imageSrc="/img-content-02.jpg"
-        imageAlt="Golf course"
-      />
-      <ImageHeroCard
-        eyebrow="Lesson format"
-        heading="Structured sessions with clear takeaways"
-        body="We’ll work on the highest-impact changes first, then set simple drills so you keep progressing after you leave. Expect clear feedback, a focused practice plan, and a couple of checkpoints to track your improvement session to session."
-        ctaLabel="Book a lesson"
-        ctaHref="/lessons"
-        imageSrc="/img-hero.jpg"
         imageAlt="Golf coaching"
+      />
+      <CardGridWithImages
+        eyebrow="Coaching style"
+        heading="What you can expect in a session"
+        description="Straightforward coaching, clear checkpoints, and a plan you can trust."
+        ctaLabel="Book now"
+        ctaHref="/lessons"
+        cards={[
+          {
+            kicker: "Experience",
+            title: "Calm coaching, clear direction",
+            description:
+              "You’ll always know what we’re working on and why—no overload, just the moves that matter most for your ball flight.",
+            iconKey: "goal",
+          },
+          {
+            kicker: "Approach",
+            title: "Fix patterns, not positions",
+            description:
+              "We target your common miss with simple feedback and drills that make improvement repeatable—under pressure and on the course.",
+            iconKey: "radar",
+          },
+          {
+            kicker: "Results",
+            title: "Practice that turns into lower scores",
+            description:
+              "Leave with a practice structure and checkpoints so you can measure progress between lessons and see it in your scoring.",
+            iconKey: "route",
+          },
+        ]}
       />
       <TextBlock
         eyebrow="Next step"
-        heading="Ready to improve your golf?"
+        heading="A bit more about Ali"
         paragraphs={[
-          "Book a lesson and we’ll put a simple structure around your practice so you can make progress faster — and keep it.",
-          "If you’re not sure where to start, we’ll diagnose your biggest pattern first and build a plan that fits your schedule, your goals, and the shots you want to hit.",
+          "My priority is to make coaching feel simple. You’ll get clear feedback, a couple of drills that fit your swing, and a plan you can actually stick to.",
+          "If you’re new to lessons, don’t worry—I’ll meet you where you are, keep things relaxed, and focus on the changes that help you enjoy your golf more.",
         ]}
-        ctaLabel="Book a golf lesson"
-        ctaHref="/lessons"
       />
-      <FaqBlock />
     </main>
   );
 }
